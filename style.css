@@ -67,6 +67,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   min-height: 38px;
   padding: 0 2px;
 }
@@ -74,10 +75,12 @@ body {
 .brand-group {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
+  min-width: 0;
 }
 
 .brand-mark {
+  flex: 0 0 auto;
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -86,34 +89,67 @@ body {
 }
 
 .brand-name {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   color: var(--ink);
+  white-space: nowrap;
 }
 
 .stage-pill {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--ink-soft);
   background: var(--pill-bg);
-  padding: 3px 9px;
+  padding: 3px 8px;
   border-radius: 999px;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 .hud-right {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+/* Mode switch segmented pill */
+.mode-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2.5px;
+  background: var(--pill-bg);
+  border-radius: 999px;
+  border: 1px solid rgba(23, 24, 28, 0.04);
+}
+
+.mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  height: 27px;
+  padding: 0 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+
+.mode-btn.active {
+  background: var(--surface-pure);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(23, 24, 28, 0.10);
 }
 
 .ammo-group {
   display: flex;
   align-items: center;
-  gap: 5px;
-  padding: 6px 11px;
+  gap: 4.5px;
+  padding: 6px 9px;
   background: var(--surface-pure);
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -121,8 +157,8 @@ body {
 }
 
 .ammo-pip {
-  width: 6.5px;
-  height: 15px;
+  width: 6px;
+  height: 14px;
   border-radius: 999px;
   background: linear-gradient(180deg, #2B2D35 0%, #17181C 100%);
   transition: transform 200ms cubic-bezier(0.2, 0.9, 0.25, 1), background 180ms ease, box-shadow 180ms ease;
@@ -140,8 +176,8 @@ body {
 }
 
 .icon-btn {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--surface-pure);
@@ -386,25 +422,37 @@ body {
   transition: opacity 220ms ease;
 }
 
-.flight-bar {
+.flight-bar,
+.arena-bar {
   width: 100%;
   height: 46px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 0 6px 0 15px;
+  padding: 0 14px;
   background: var(--surface-pure);
   border: 1px solid var(--line);
   border-radius: 999px;
   box-shadow: var(--shadow-control);
 }
 
-.flight-meta {
+.flight-bar {
+  padding-right: 6px;
+}
+
+.flight-meta,
+.arena-meta {
   display: flex;
   align-items: center;
   gap: 10px;
   min-width: 0;
+}
+
+.arena-tip {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
 }
 
 .meta-item {
@@ -492,6 +540,16 @@ body {
 
   .board-frame {
     border-radius: 24px;
+  }
+}
+
+@media (max-width: 410px) {
+  .brand-name {
+    display: none;
+  }
+
+  .arena-tip {
+    font-size: 11px;
   }
 }
 
