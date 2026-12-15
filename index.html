@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#F4F4F2">
+  <meta name="theme-color" content="#EFEFEB">
   <meta name="description" content="Shoot Turn — 極簡現代風格迷宮反彈射擊網頁遊戲。">
   <title>Shoot Turn</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261215-4">
+  <link rel="stylesheet" href="style.css?v=20261215-5">
 </head>
 <body>
   <div class="app">
     <header class="topbar">
       <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-name">SHOOT TURN</span>
         <span class="stage-pill" id="stageLabel">01 / 10</span>
       </div>
@@ -27,12 +28,12 @@
         </div>
 
         <button class="icon-btn" id="btnSound" type="button" aria-label="音效開關" title="音效">
-          <svg id="iconSoundOn" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <svg id="iconSoundOn" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
             <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
             <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
           </svg>
-          <svg id="iconSoundOff" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <svg id="iconSoundOff" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
             <line x1="23" y1="9" x2="17" y2="15"></line>
             <line x1="17" y1="9" x2="23" y2="15"></line>
@@ -40,13 +41,15 @@
         </button>
 
         <button class="icon-btn" id="btnRestart" type="button" aria-label="從第 01 關重新開始" title="從第 01 關重來">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
             <path d="M3 3v5h5"></path>
           </svg>
         </button>
       </div>
     </header>
+
+    <div class="progress-track" id="progressTrack" aria-hidden="true"></div>
 
     <main class="stage-wrap" id="stageWrap">
       <div class="board-frame" id="boardFrame">
@@ -104,6 +107,6 @@
     </footer>
   </div>
 
-  <script src="game.js?v=20261215-4"></script>
+  <script src="game.js?v=20261215-5"></script>
 </body>
 </html>
