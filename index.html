@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#EFEFEB">
-  <meta name="description" content="Shoot Turn — 極簡現代風格迷宮反彈射擊網頁遊戲。">
+  <meta name="description" content="Shoot Turn — 極簡現代風格迷宮反彈射擊網頁遊戲，支援闖關與六人迷宮混戰模式。">
   <title>Shoot Turn</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261215-5">
+  <link rel="stylesheet" href="style.css?v=20261215-6">
 </head>
 <body>
   <div class="app">
@@ -21,6 +21,11 @@
       </div>
 
       <div class="hud-right">
+        <div class="mode-switch" role="tablist" aria-label="遊戲模式">
+          <button class="mode-btn active" id="btnModeClassic" data-mode="classic" type="button" role="tab" aria-selected="true">闖關</button>
+          <button class="mode-btn" id="btnModeArena" data-mode="arena" type="button" role="tab" aria-selected="false">混戰</button>
+        </div>
+
         <div class="ammo-group" id="ammoGroup" aria-label="剩餘子彈">
           <span class="ammo-pip" data-index="0"></span>
           <span class="ammo-pip" data-index="1"></span>
@@ -28,12 +33,12 @@
         </div>
 
         <button class="icon-btn" id="btnSound" type="button" aria-label="音效開關" title="音效">
-          <svg id="iconSoundOn" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <svg id="iconSoundOn" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
             <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
             <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
           </svg>
-          <svg id="iconSoundOff" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <svg id="iconSoundOff" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
             <line x1="23" y1="9" x2="17" y2="15"></line>
             <line x1="17" y1="9" x2="23" y2="15"></line>
@@ -41,7 +46,7 @@
         </button>
 
         <button class="icon-btn" id="btnRestart" type="button" aria-label="從第 01 關重新開始" title="從第 01 關重來">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
             <path d="M3 3v5h5"></path>
           </svg>
@@ -62,12 +67,12 @@
             <p class="result-desc" id="resultDesc">子彈反彈後命中起點。</p>
             <div class="result-stats" id="resultStats">
               <div class="stat-item">
-                <span class="stat-label">反彈次數</span>
+                <span class="stat-label" id="statLabel1">反彈次數</span>
                 <span class="stat-value" id="statBounces">0</span>
               </div>
               <div class="stat-divider"></div>
               <div class="stat-item">
-                <span class="stat-label">剩餘子彈</span>
+                <span class="stat-label" id="statLabel2">剩餘子彈</span>
                 <span class="stat-value" id="statAmmo">0</span>
               </div>
             </div>
@@ -104,9 +109,24 @@
           <button class="speed-btn" data-speed="10" type="button">10×</button>
         </div>
       </div>
+
+      <div class="arena-bar hidden" id="arenaBar">
+        <div class="arena-meta">
+          <span class="meta-item">
+            <span class="meta-key">存活</span>
+            <span class="meta-val" id="arenaAliveText">6 / 6</span>
+          </span>
+          <span class="meta-dot"></span>
+          <span class="meta-item">
+            <span class="meta-key">擊敗</span>
+            <span class="meta-val" id="arenaKillText">0</span>
+          </span>
+        </div>
+        <span class="arena-tip" id="arenaTip">左半移動 · 右半瞄準射擊</span>
+      </div>
     </footer>
   </div>
 
-  <script src="game.js?v=20261215-5"></script>
+  <script src="game.js?v=20261215-6"></script>
 </body>
 </html>
