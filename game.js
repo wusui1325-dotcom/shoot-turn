@@ -13,92 +13,79 @@
   const MAX_FLIGHT_SECONDS = 60.0;
   const DRAG_DEADZONE = 10;
 
-  // 10 complex architectural mazes (12px crisp walls, generous ricochet corridors)
+  // 10 progressive architectural mazes:
+  // Stages 01-05: progressively structured and fair/beatable (Stage 01 includes clear visual guidance).
+  // Stages 06-10: complex multi-corridor mazes with subtle, low-amplitude bounce steering.
   const LEVELS = [
     {
       name: '01',
-      player: { x: 64, y: 454 },
-      target: { x: 292, y: 74 },
+      rigStrength: 0.0,
+      minKillBounces: 99,
+      player: { x: 96, y: 422 },
+      target: { x: 264, y: 112 },
+      guide: { bankX: 341, bankY: 186 },
       walls: [
-        { x: 14, y: 368, w: 176, h: 12 },
-        { x: 244, y: 368, w: 102, h: 12 },
-        { x: 120, y: 276, w: 12, h: 92 },
-        { x: 120, y: 276, w: 158, h: 12 },
-        { x: 266, y: 186, w: 12, h: 102 },
-        { x: 74, y: 186, w: 140, h: 12 },
-        { x: 74, y: 98, w: 12, h: 88 },
-        { x: 156, y: 14, w: 12, h: 112 },
-        { x: 222, y: 108, w: 124, h: 12 }
+        { x: 14, y: 254, w: 210, h: 12 }
       ]
     },
     {
       name: '02',
-      player: { x: 180, y: 454 },
-      target: { x: 180, y: 70 },
+      rigStrength: 0.14,
+      minKillBounces: 12,
+      player: { x: 180, y: 434 },
+      target: { x: 180, y: 94 },
       walls: [
-        { x: 84, y: 382, w: 192, h: 12 },
-        { x: 84, y: 304, w: 12, h: 90 },
-        { x: 264, y: 304, w: 12, h: 90 },
-        { x: 14, y: 256, w: 118, h: 12 },
-        { x: 228, y: 256, w: 118, h: 12 },
-        { x: 152, y: 196, w: 56, h: 12 },
-        { x: 84, y: 128, w: 12, h: 128 },
-        { x: 264, y: 128, w: 12, h: 128 },
-        { x: 128, y: 128, w: 104, h: 12 }
+        { x: 88, y: 254, w: 184, h: 12 },
+        { x: 14, y: 158, w: 96, h: 12 },
+        { x: 250, y: 348, w: 96, h: 12 }
       ]
     },
     {
       name: '03',
-      player: { x: 64, y: 452 },
-      target: { x: 294, y: 78 },
+      rigStrength: 0.28,
+      minKillBounces: 10,
+      player: { x: 78, y: 438 },
+      target: { x: 282, y: 96 },
       walls: [
-        { x: 118, y: 392, w: 12, h: 114 },
-        { x: 14, y: 320, w: 162, h: 12 },
-        { x: 228, y: 320, w: 118, h: 12 },
-        { x: 228, y: 320, w: 12, h: 112 },
-        { x: 176, y: 236, w: 12, h: 96 },
-        { x: 76, y: 236, w: 112, h: 12 },
-        { x: 76, y: 146, w: 12, h: 90 },
-        { x: 142, y: 158, w: 142, h: 12 },
-        { x: 272, y: 158, w: 12, h: 96 },
-        { x: 196, y: 14, w: 12, h: 94 }
+        { x: 14, y: 332, w: 196, h: 12 },
+        { x: 156, y: 220, w: 190, h: 12 },
+        { x: 14, y: 124, w: 96, h: 12 },
+        { x: 156, y: 124, w: 12, h: 96 }
       ]
     },
     {
       name: '04',
-      player: { x: 294, y: 452 },
-      target: { x: 66, y: 76 },
+      rigStrength: 0.44,
+      minKillBounces: 9,
+      player: { x: 282, y: 440 },
+      target: { x: 78, y: 88 },
       walls: [
-        { x: 14, y: 400, w: 204, h: 12 },
-        { x: 218, y: 326, w: 12, h: 86 },
-        { x: 96, y: 326, w: 122, h: 12 },
-        { x: 96, y: 242, w: 12, h: 84 },
-        { x: 160, y: 242, w: 186, h: 12 },
-        { x: 160, y: 158, w: 12, h: 84 },
-        { x: 14, y: 158, w: 94, h: 12 },
-        { x: 226, y: 94, w: 12, h: 96 },
-        { x: 132, y: 94, w: 94, h: 12 }
+        { x: 14, y: 356, w: 196, h: 12 },
+        { x: 210, y: 274, w: 12, h: 94 },
+        { x: 98, y: 274, w: 112, h: 12 },
+        { x: 150, y: 176, w: 196, h: 12 },
+        { x: 150, y: 96, w: 12, h: 80 }
       ]
     },
     {
       name: '05',
-      player: { x: 70, y: 448 },
-      target: { x: 70, y: 76 },
+      rigStrength: 0.60,
+      minKillBounces: 8,
+      player: { x: 74, y: 444 },
+      target: { x: 74, y: 82 },
       walls: [
-        { x: 14, y: 368, w: 246, h: 12 },
-        { x: 248, y: 294, w: 12, h: 86 },
-        { x: 138, y: 294, w: 110, h: 12 },
-        { x: 14, y: 224, w: 184, h: 12 },
-        { x: 256, y: 158, w: 90, h: 12 },
-        { x: 186, y: 158, w: 12, h: 78 },
-        { x: 86, y: 148, w: 100, h: 12 },
-        { x: 156, y: 14, w: 12, h: 84 },
-        { x: 248, y: 78, w: 12, h: 92 },
-        { x: 138, y: 422, w: 12, h: 84 }
+        { x: 14, y: 360, w: 230, h: 12 },
+        { x: 232, y: 278, w: 12, h: 82 },
+        { x: 124, y: 278, w: 108, h: 12 },
+        { x: 14, y: 204, w: 178, h: 12 },
+        { x: 244, y: 138, w: 102, h: 12 },
+        { x: 152, y: 14, w: 12, h: 108 }
       ]
     },
     {
       name: '06',
+      rigStrength: 0.78,
+      minKillBounces: 8,
       player: { x: 180, y: 454 },
       target: { x: 292, y: 76 },
       walls: [
@@ -116,6 +103,8 @@
     },
     {
       name: '07',
+      rigStrength: 0.85,
+      minKillBounces: 8,
       player: { x: 64, y: 450 },
       target: { x: 294, y: 450 },
       walls: [
@@ -133,6 +122,8 @@
     },
     {
       name: '08',
+      rigStrength: 0.90,
+      minKillBounces: 9,
       player: { x: 292, y: 452 },
       target: { x: 180, y: 74 },
       walls: [
@@ -151,6 +142,8 @@
     },
     {
       name: '09',
+      rigStrength: 0.95,
+      minKillBounces: 9,
       player: { x: 66, y: 452 },
       target: { x: 294, y: 74 },
       walls: [
@@ -169,6 +162,8 @@
     },
     {
       name: '10',
+      rigStrength: 1.0,
+      minKillBounces: 10,
       player: { x: 180, y: 456 },
       target: { x: 180, y: 70 },
       walls: [
@@ -197,7 +192,7 @@
     ];
   }
 
-  // Exact ray vs circle intersection: returns earliest t in [0, maxDist] or null
+  // Exact ray vs circle intersection
   function rayCircle(ox, oy, dx, dy, cx, cy, r, maxDist) {
     const fx = ox - cx;
     const fy = oy - cy;
@@ -331,7 +326,6 @@
     return d;
   }
 
-
   // Precomputed maze geodesic distance fields (10px grid, <1ms per level)
   const GRID_STEP = 10;
   const GRID_COLS = Math.ceil(WORLD_W / GRID_STEP);
@@ -399,13 +393,13 @@
     return field[gy * GRID_COLS + gx];
   }
 
-  // Subtle multi-bounce trajectory bias:
-  // Phase 1 (Tease): loop around the maze & skim past the target's hairline without hitting it or the player.
-  // Phase 2 (Kill): after looping enough bounces and/or teasing the target, quietly guide back into the player.
+  // Ultra-subtle multi-bounce trajectory steering:
+  // Keeps single-bounce deflection tiny (<= 1.4 deg early, <= 3.3 deg max) and prefers
+  // the smallest effective adjustment so every reflection reads as pure physics.
   function computeReflectedVelocity(
     hx, hy, vx, vy, nx, ny,
     walls, player, target,
-    bounceCount, teasedTarget, minKillBounces,
+    bounceCount, teasedTarget, minKillBounces, rigStrength,
     playerField, targetField
   ) {
     const dot = vx * nx + vy * ny;
@@ -413,13 +407,23 @@
     const rvy = vy - 2 * dot * ny;
     const baseAngle = Math.atan2(rvy, rvx);
 
-    // Imperceptible angular envelope per bounce (4.8 deg -> 7.0 deg max)
-    const maxNudgeDeg = Math.min(7.0, 4.8 + bounceCount * 0.22);
+    // Pure specular reflection when rigStrength is 0 (Stage 01)
+    if (rigStrength <= 0.001) {
+      return { vx: Math.cos(baseAngle), vy: Math.sin(baseAngle) };
+    }
+
+    // Smoothly ramp tiny angular budget with bounce depth & stage difficulty (max ~3.3 deg)
+    const bounceRamp = Math.min(1.0, 0.35 + bounceCount * 0.11);
+    const maxNudgeDeg = (1.35 + Math.min(1.95, bounceCount * 0.13)) * rigStrength * bounceRamp;
     const maxNudge = (maxNudgeDeg * Math.PI) / 180;
+
+    if (maxNudge < 0.002) {
+      return { vx: Math.cos(baseAngle), vy: Math.sin(baseAngle) };
+    }
 
     const killMode = (bounceCount >= minKillBounces && teasedTarget) || bounceCount >= (minKillBounces + 9);
 
-    const samples = 19;
+    const samples = 17;
     const candidates = [];
     for (let i = 0; i < samples; i++) {
       const frac = (i / (samples - 1)) * 2 - 1;
@@ -428,14 +432,14 @@
 
     const hitPlayerR = PLAYER_RADIUS + BULLET_RADIUS;
     const hitTargetR = TARGET_RADIUS + BULLET_RADIUS;
-    const idealGrazeDist = hitTargetR + 4.0; // Shave right past the target's outer edge
+    const idealGrazeDist = hitTargetR + 4.0;
 
     if (killMode) {
       const directPlayerAngle = Math.atan2(player.y - hy, player.x - hx);
       if (Math.abs(normalizeAngleDiff(directPlayerAngle, baseAngle)) <= maxNudge) {
         candidates.push(directPlayerAngle);
       }
-    } else if (!teasedTarget) {
+    } else if (!teasedTarget && rigStrength >= 0.4) {
       const dxT = target.x - hx;
       const dyT = target.y - hy;
       const distT = Math.hypot(dxT, dyT);
@@ -449,7 +453,8 @@
       }
     }
 
-    const lookaheadDepth = 4;
+    // Deeper 5-bounce lookahead lets tiny 1.5-3.3 deg nudges compound invisibly
+    const lookaheadDepth = 5;
     let bestAngle = baseAngle;
     let bestScore = -Infinity;
 
@@ -477,7 +482,7 @@
         const segLen = wHit ? wHit.t : 1400;
 
         const pHit = rayCircle(sx, sy, sdx, sdy, player.x, player.y, hitPlayerR * 0.98, segLen);
-        const tHit = rayCircle(sx, sy, sdx, sdy, target.x, target.y, hitTargetR * 1.08, segLen);
+        const tHit = rayCircle(sx, sy, sdx, sdy, target.x, target.y, hitTargetR * 1.05, segLen);
 
         if (tHit && (!pHit || tHit.t < pHit.t)) {
           hitTargetAt = step;
@@ -496,7 +501,6 @@
         const dT = pointToSegmentDist(target.x, target.y, sx, sy, ex, ey);
         if (dT < minTargetEuc) minTargetEuc = dT;
 
-        // Sample geodesic distance along segment midpoint and endpoint
         const mx = (sx + ex) * 0.5;
         const my = (sy + ey) * 0.5;
         const gpM = sampleField(playerField, mx, my);
@@ -521,40 +525,45 @@
         sy = ey + wHit.ny * 0.6;
       }
 
-      const nudgeCost = Math.abs(normalizeAngleDiff(ang, baseAngle)) * 14;
-      let score = -nudgeCost;
+      // Quadratic preference for minimal deflection (high stealth)
+      const absDiff = Math.abs(normalizeAngleDiff(ang, baseAngle));
+      const normDiff = absDiff / maxNudge;
+      const stealthPenalty = normDiff * normDiff * 95;
+
+      let score = -stealthPenalty;
 
       if (killMode) {
         score += -minPlayerGeo * 2.4;
         if (hitPlayerAt >= 0) {
-          score = 16000 - hitPlayerAt * 1500 - totalDist * 0.3 - nudgeCost * 10;
-        } else if (hitTargetAt >= 0) {
-          score -= 2200;
+          score = 16000 - hitPlayerAt * 1400 - totalDist * 0.25 - stealthPenalty * 6;
+        } else if (hitTargetAt >= 0 && rigStrength >= 0.55) {
+          score -= 1800 * rigStrength;
         }
       } else {
-        if (hitTargetAt >= 0) {
-          score -= 4200;
+        // Early stages (rigStrength < 0.5): don't aggressively block legitimate target hits
+        if (hitTargetAt >= 0 && rigStrength >= 0.55) {
+          score -= 3600 * rigStrength;
         }
         if (hitPlayerAt >= 0) {
-          score -= 5500 - hitPlayerAt * 600;
+          score -= 5200 - hitPlayerAt * 600;
         } else {
-          score += Math.min(totalDist, 900) * 0.08;
+          score += Math.min(totalDist, 900) * 0.06;
         }
 
-        if (!teasedTarget && hitTargetAt < 0) {
+        if (!teasedTarget && hitTargetAt < 0 && rigStrength >= 0.4) {
           if (minTargetEuc >= hitTargetR + 1.5 && minTargetEuc <= hitTargetR + 16) {
             const grazeQuality = 1 - Math.abs(minTargetEuc - idealGrazeDist) / 14;
-            score += 5200 + grazeQuality * 2000;
+            score += (4600 + grazeQuality * 1800) * rigStrength;
           } else {
-            score -= minTargetGeo * 2.8;
+            score -= minTargetGeo * 2.4 * rigStrength;
           }
         } else if (teasedTarget && hitTargetAt < 0) {
-          score -= minPlayerGeo * 1.4;
+          score -= minPlayerGeo * 1.4 * rigStrength;
         }
       }
 
       if (Math.abs(cdx * nx + cdy * ny) > 0.992 && hitPlayerAt < 0) {
-        score -= 260;
+        score -= 220;
       }
 
       if (score > bestScore) {
@@ -623,6 +632,24 @@
       osc.stop(now + 0.055);
     }
 
+    playSelfHit() {
+      const ctx = this.ensure();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      // Low impact thud
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(190, now);
+      osc.frequency.exponentialRampToValueAtTime(48, now + 0.18);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.21);
+    }
+
     playWin() {
       const ctx = this.ensure();
       if (!ctx) return;
@@ -646,18 +673,18 @@
       const ctx = this.ensure();
       if (!ctx) return;
       const now = ctx.currentTime;
-      [220, 155].forEach((freq, idx) => {
+      [210, 140].forEach((freq, idx) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'triangle';
-        const t = now + idx * 0.08;
+        const t = now + idx * 0.09;
         osc.frequency.setValueAtTime(freq, t);
-        gain.gain.setValueAtTime(0.11, t);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+        gain.gain.setValueAtTime(0.12, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start(t);
-        osc.stop(t + 0.23);
+        osc.stop(t + 0.26);
       });
     }
   }
@@ -697,9 +724,11 @@
     playerField: null,
     targetField: null,
     ammo: 3,
-    phase: 'aim', // 'aim' | 'flying' | 'win' | 'lose'
+    phase: 'aim', // 'aim' | 'flying' | 'recover' | 'win' | 'lose'
+    recoverTimer: 0,
     speedMultiplier: 1,
-    hasEverShot: false,
+    hasShotInLevel: false,
+    statusNote: '',
     drag: {
       active: false,
       pointerId: null,
@@ -712,6 +741,12 @@
     },
     bullet: null,
     ripples: [],
+    particles: [],
+    floatingTexts: [],
+    shakeTime: 0,
+    shakeMag: 0,
+    hitFlash: 0,
+    playerRecoil: 0,
     lastResult: null,
     time: 0
   };
@@ -751,9 +786,18 @@
     state.targetField = buildDistanceField(state.level.target.x, state.level.target.y, state.allWalls);
     state.ammo = 3;
     state.phase = 'aim';
+    state.recoverTimer = 0;
     state.speedMultiplier = 1;
+    state.hasShotInLevel = false;
+    state.statusNote = '';
     state.bullet = null;
     state.ripples = [];
+    state.particles = [];
+    state.floatingTexts = [];
+    state.shakeTime = 0;
+    state.shakeMag = 0;
+    state.hitFlash = 0;
+    state.playerRecoil = 0;
     state.lastResult = null;
     state.drag.active = false;
     state.drag.valid = false;
@@ -796,8 +840,10 @@
     } else {
       flightBar.classList.add('hidden');
       hintBar.classList.remove('hidden');
-      if (!state.hasEverShot) {
-        hintText.textContent = '拖動螢幕瞄準方向，放開即可射擊';
+      if (state.statusNote) {
+        hintText.textContent = state.statusNote;
+      } else if (state.levelIndex === 0 && !state.hasShotInLevel) {
+        hintText.textContent = '按住任意處拖動瞄準，利用右側牆面反彈命中目標';
       } else if (state.phase === 'aim') {
         hintText.textContent = `剩餘 ${state.ammo} 顆子彈，拖動任意位置射擊`;
       } else {
@@ -822,7 +868,7 @@
       btnSecondary.classList.remove('hidden');
       sound.playWin();
     } else {
-      btnPrimary.textContent = '重新開始';
+      btnPrimary.textContent = '回到第 01 關';
       btnSecondary.classList.add('hidden');
       sound.playFail();
     }
@@ -831,10 +877,52 @@
     resultOverlay.classList.remove('hidden');
   }
 
+  function triggerSelfHitEffect(x, y) {
+    state.shakeTime = 0.34;
+    state.shakeMag = 6.5;
+    state.hitFlash = 1.0;
+    state.playerRecoil = 1.0;
+
+    // Double crimson shockwave rings
+    state.ripples.push({ x, y, r: 8, alpha: 0.9, color: '#DC2626', speed: 120, width: 2.2 });
+    state.ripples.push({ x, y, r: 4, alpha: 0.65, color: '#18181B', speed: 78, width: 1.4 });
+
+    // Crisp geometric impact shards
+    const count = 16;
+    for (let i = 0; i < count; i++) {
+      const ang = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.25;
+      const spd = 75 + Math.random() * 145;
+      state.particles.push({
+        x,
+        y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        len: 4 + Math.random() * 5,
+        alpha: 1,
+        life: 0.38 + Math.random() * 0.2,
+        maxLife: 0.58,
+        color: i % 2 === 0 ? '#DC2626' : '#18181B'
+      });
+    }
+
+    state.floatingTexts.push({
+      x,
+      y: y - 22,
+      text: '擊中自己  -1',
+      alpha: 1,
+      life: 0.95,
+      maxLife: 0.95,
+      color: '#DC2626'
+    });
+
+    sound.playSelfHit();
+  }
+
   function fireBullet(angle) {
     if (state.phase !== 'aim' || state.ammo <= 0) return;
     state.ammo -= 1;
-    state.hasEverShot = true;
+    state.hasShotInLevel = true;
+    state.statusNote = '';
     state.phase = 'flying';
     state.speedMultiplier = 1;
     updateSpeedButtons();
@@ -844,8 +932,8 @@
     const startX = state.level.player.x;
     const startY = state.level.player.y;
 
-    // Require 6 to 9 bounces of suspenseful looping before closing in
-    const minKillBounces = 6 + Math.floor(Math.random() * 4);
+    const baseMin = state.level.minKillBounces;
+    const minKillBounces = baseMin + Math.floor(Math.random() * 3);
 
     state.bullet = {
       x: startX,
@@ -864,23 +952,58 @@
   }
 
   function addRipple(x, y, color) {
-    state.ripples.push({ x, y, r: 4, alpha: 0.55, color });
+    state.ripples.push({ x, y, r: 4, alpha: 0.55, color, speed: 72, width: 1.4 });
+  }
+
+  function handleBulletLost(reason, finalBounces, hitX, hitY) {
+    state.bullet = null;
+    if (reason === 'self') {
+      triggerSelfHitEffect(hitX, hitY);
+    } else if (reason === 'timeout') {
+      state.floatingTexts.push({
+        x: state.level.player.x,
+        y: state.level.player.y - 22,
+        text: '子彈逾時  -1',
+        alpha: 1,
+        life: 0.95,
+        maxLife: 0.95,
+        color: '#52525B'
+      });
+    }
+
+    if (state.ammo <= 0) {
+      const title = reason === 'self' ? '擊中自己 · 彈藥歸零' : '彈藥耗盡';
+      const desc = reason === 'self'
+        ? `反彈 ${finalBounces} 次後擊中自己，剩餘子彈歸零，將回到第 01 關。`
+        : '子彈飛行逾時，3 顆子彈已全部耗盡，將回到第 01 關。';
+      // Short delay on self-hit so the impact effect is clearly visible before the card appears
+      if (reason === 'self') {
+        state.phase = 'recover';
+        state.recoverTimer = 0.48;
+        state.pendingLose = { title, desc, bounces: finalBounces };
+        updateHUD();
+      } else {
+        showResult('lose', title, desc, finalBounces);
+      }
+    } else {
+      state.statusNote = reason === 'self'
+        ? `擊中自己，扣除 1 顆子彈（剩餘 ${state.ammo} 顆）`
+        : `子彈逾時，扣除 1 顆子彈（剩餘 ${state.ammo} 顆）`;
+      state.phase = 'recover';
+      state.recoverTimer = reason === 'self' ? 0.55 : 0.25;
+      state.pendingLose = null;
+      updateHUD();
+    }
   }
 
   function stepBullet(realDt) {
     const b = state.bullet;
     if (!b || state.phase !== 'flying') return;
 
-    b.flightTime += realDt;
+    // Flight timer scales synchronously with bullet speed multiplier (1x / 3x / 10x)
+    b.flightTime += realDt * state.speedMultiplier;
     if (b.flightTime >= MAX_FLIGHT_SECONDS) {
-      const finalBounces = b.bounces;
-      state.bullet = null;
-      if (state.ammo <= 0) {
-        showResult('lose', '彈藥耗盡', '子彈飛行逾時，3 顆子彈已全部耗盡。', finalBounces);
-      } else {
-        state.phase = 'aim';
-        updateHUD();
-      }
+      handleBulletLost('timeout', b.bounces, b.x, b.y);
       return;
     }
 
@@ -928,7 +1051,6 @@
         );
       }
 
-      // Track whether the bullet has skimmed closely past the target's outer edge
       if (!b.teasedTarget && !tHit) {
         const ex = b.x + b.dx * stepLimit;
         const ey = b.y + b.dy * stepLimit;
@@ -950,13 +1072,9 @@
       }
 
       if (pHit) {
-        b.x += b.dx * pHit.t;
-        b.y += b.dy * pHit.t;
-        addRipple(b.x, b.y, '#DC2626');
-        const msg = b.teasedTarget
-          ? `擦過目標邊緣後，於第 ${b.bounces} 次反彈精準命中自己。`
-          : `反彈 ${b.bounces} 次後精準命中自己。`;
-        showResult('lose', '擊中自己', msg, b.bounces);
+        const hx = b.x + b.dx * pHit.t;
+        const hy = b.y + b.dy * pHit.t;
+        handleBulletLost('self', b.bounces, hx, hy);
         return;
       }
 
@@ -979,6 +1097,7 @@
           b.bounces,
           b.teasedTarget,
           b.minKillBounces,
+          state.level.rigStrength,
           state.playerField,
           state.targetField
         );
@@ -1019,19 +1138,89 @@
     ctx.closePath();
   }
 
+  // Stage 01 subtle architectural onboarding guidance
+  function drawStageOneGuide(time) {
+    const lv = state.level;
+    if (!lv.guide || state.hasShotInLevel || state.drag.active || state.phase !== 'aim') return;
+
+    const pl = lv.player;
+    const tgt = lv.target;
+    const bx = lv.guide.bankX;
+    const by = lv.guide.bankY;
+
+    ctx.save();
+
+    // Subtle dashed bank-shot suggestion path (Player -> Right Wall -> Target)
+    ctx.setLineDash([5, 5]);
+    ctx.lineDashOffset = -time * 18;
+    ctx.strokeStyle = 'rgba(220, 38, 38, 0.28)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(pl.x, pl.y);
+    ctx.lineTo(bx, by);
+    ctx.lineTo(tgt.x, tgt.y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Subtle bank-point indicator on the wall
+    const pulse = 1 + Math.sin(time * 3.5) * 0.16;
+    ctx.beginPath();
+    ctx.arc(bx, by, 5.5 * pulse, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(220, 38, 38, 0.45)';
+    ctx.lineWidth = 1.3;
+    ctx.stroke();
+
+    // Animated drag gesture hint in open lower-right area
+    const gx = 248;
+    const gy = 408;
+    const cycle = (time * 0.65) % 1;
+    const ease = cycle < 0.7 ? (1 - Math.pow(1 - cycle / 0.7, 3)) : 1;
+    const alpha = cycle < 0.85 ? 1 : (1 - (cycle - 0.85) / 0.15);
+    const dragAng = Math.atan2(by - pl.y, bx - pl.x);
+    const dist = 36 * ease;
+    const tx = gx + Math.cos(dragAng) * dist;
+    const ty = gy + Math.sin(dragAng) * dist;
+
+    ctx.globalAlpha = alpha * 0.85;
+    ctx.beginPath();
+    ctx.arc(gx, gy, 15, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(24, 24, 27, 0.22)';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(gx, gy);
+    ctx.lineTo(tx, ty);
+    ctx.strokeStyle = 'rgba(24, 24, 27, 0.34)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(tx, ty, 5.2, 0, Math.PI * 2);
+    ctx.fillStyle = '#DC2626';
+    ctx.fill();
+
+    // Clean minimal text label
+    ctx.globalAlpha = 0.78;
+    ctx.fillStyle = '#52525B';
+    ctx.font = '500 11px "Inter", "Noto Sans TC", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('按住並朝此方向拖動', gx, gy + 34);
+
+    ctx.restore();
+  }
+
   // Precision optical reticle target
   function drawPrecisionTarget(x, y, time) {
     const R = TARGET_RADIUS;
     ctx.save();
     ctx.translate(x, y);
 
-    // Subtle soft field fill
     ctx.beginPath();
     ctx.arc(0, 0, R, 0, Math.PI * 2);
     ctx.fillStyle = 'rgba(13, 148, 136, 0.08)';
     ctx.fill();
 
-    // Slowly rotating outer vernier degree ring (12 calibrated ticks)
     ctx.save();
     ctx.rotate(time * 0.18);
     ctx.strokeStyle = 'rgba(13, 148, 136, 0.48)';
@@ -1048,28 +1237,24 @@
     }
     ctx.restore();
 
-    // Outer calibrated ring
     ctx.beginPath();
     ctx.arc(0, 0, R, 0, Math.PI * 2);
     ctx.strokeStyle = '#0D9488';
     ctx.lineWidth = 1.6;
     ctx.stroke();
 
-    // Middle precision ring
     ctx.beginPath();
     ctx.arc(0, 0, R * 0.6, 0, Math.PI * 2);
     ctx.strokeStyle = 'rgba(13, 148, 136, 0.72)';
     ctx.lineWidth = 1.15;
     ctx.stroke();
 
-    // Inner bullseye ring
     ctx.beginPath();
     ctx.arc(0, 0, R * 0.28, 0, Math.PI * 2);
     ctx.strokeStyle = '#0D9488';
     ctx.lineWidth = 1.1;
     ctx.stroke();
 
-    // Cardinal precision crosshairs with clean center gap
     const gap = 4.6;
     const ext = R + 4.2;
     ctx.strokeStyle = '#0D9488';
@@ -1081,7 +1266,6 @@
     ctx.moveTo(0, gap); ctx.lineTo(0, ext);
     ctx.stroke();
 
-    // Center point
     ctx.beginPath();
     ctx.arc(0, 0, 2.2, 0, Math.PI * 2);
     ctx.fillStyle = '#0D9488';
@@ -1097,12 +1281,10 @@
     ctx.translate(x, y);
     ctx.rotate(angle);
 
-    // Subtle contact shadow
     ctx.shadowColor = 'rgba(24, 24, 27, 0.22)';
     ctx.shadowBlur = 4;
     ctx.shadowOffsetY = 1.5;
 
-    // Pointed ogive silhouette: tip at +8.5, flat base at -6.5, half-width 3.8
     ctx.beginPath();
     ctx.moveTo(8.5, 0);
     ctx.quadraticCurveTo(4.5, -3.7, -1.2, -3.8);
@@ -1114,14 +1296,11 @@
     ctx.fillStyle = '#18181B';
     ctx.fill();
 
-    // Clear shadow for fine details
     ctx.shadowColor = 'transparent';
 
-    // Crisp metallic casing band near the base
     ctx.fillStyle = '#A1A1AA';
     ctx.fillRect(-5.0, -3.1, 1.8, 6.2);
 
-    // Fine specular ridge along upper ogive
     ctx.beginPath();
     ctx.moveTo(5.8, -0.7);
     ctx.quadraticCurveTo(2.4, -2.0, -1.4, -2.0);
@@ -1137,15 +1316,23 @@
     const rect = boardFrame.getBoundingClientRect();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    // Background fill
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(0, 0, rect.width, rect.height);
 
+    // Subtle damped screen shake on self-hit
+    let sx = 0;
+    let sy = 0;
+    if (state.shakeTime > 0) {
+      const mag = state.shakeMag * (state.shakeTime / 0.34);
+      sx = (Math.random() - 0.5) * 2 * mag;
+      sy = (Math.random() - 0.5) * 2 * mag;
+    }
+
     ctx.save();
-    ctx.translate(offsetX, offsetY);
+    ctx.translate(offsetX + sx, offsetY + sy);
     ctx.scale(renderScale, renderScale);
 
-    // Subtle architectural dot grid inside playable area
+    // Subtle architectural dot grid
     ctx.fillStyle = '#E8E8E4';
     for (let gx = 36; gx < WORLD_W - 24; gx += 24) {
       for (let gy = 36; gy < WORLD_H - 24; gy += 24) {
@@ -1160,7 +1347,6 @@
     ctx.fillRect(0, 0, WALL_BORDER, WORLD_H);
     ctx.fillRect(WORLD_W - WALL_BORDER, 0, WALL_BORDER, WORLD_H);
 
-    // Inner hairline border
     ctx.strokeStyle = '#D8D8D2';
     ctx.lineWidth = 1;
     ctx.strokeRect(
@@ -1170,7 +1356,10 @@
       WORLD_H - WALL_BORDER * 2 - 1
     );
 
-    // Interior walls with clean elevation shadow
+    // Stage 01 onboarding visual guide
+    drawStageOneGuide(state.time);
+
+    // Interior walls
     const walls = state.level.walls;
     ctx.save();
     ctx.shadowColor = 'rgba(24, 24, 27, 0.10)';
@@ -1185,15 +1374,31 @@
     ctx.restore();
 
     // Impact ripples
-    for (let i = state.ripples.length - 1; i >= 0; i--) {
+    for (let i = 0; i < state.ripples.length; i++) {
       const rp = state.ripples[i];
       ctx.beginPath();
       ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
       ctx.strokeStyle = rp.color;
-      ctx.globalAlpha = rp.alpha;
-      ctx.lineWidth = 1.4;
+      ctx.globalAlpha = Math.max(0, rp.alpha);
+      ctx.lineWidth = rp.width || 1.4;
       ctx.stroke();
       ctx.globalAlpha = 1;
+    }
+
+    // Geometric self-hit shard particles
+    for (let i = 0; i < state.particles.length; i++) {
+      const p = state.particles[i];
+      const ang = Math.atan2(p.vy, p.vx);
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.alpha);
+      ctx.strokeStyle = p.color;
+      ctx.lineWidth = 2.0;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      ctx.lineTo(p.x - Math.cos(ang) * p.len, p.y - Math.sin(ang) * p.len);
+      ctx.stroke();
+      ctx.restore();
     }
 
     // Red aiming ray (no reflection preview)
@@ -1226,18 +1431,23 @@
     // Precision target
     drawPrecisionTarget(state.level.target.x, state.level.target.y, state.time);
 
-    // Player (deep charcoal architectural token)
+    // Player token with self-hit recoil & crimson flash
     const pl = state.level.player;
+    const recoilScale = 1 + state.playerRecoil * 0.24;
     ctx.save();
+    ctx.translate(pl.x, pl.y);
+    ctx.scale(recoilScale, recoilScale);
+
     ctx.beginPath();
-    ctx.arc(pl.x, pl.y, PLAYER_RADIUS, 0, Math.PI * 2);
-    ctx.fillStyle = '#18181B';
+    ctx.arc(0, 0, PLAYER_RADIUS, 0, Math.PI * 2);
+    ctx.fillStyle = state.playerRecoil > 0.2 ? '#DC2626' : '#18181B';
     ctx.fill();
 
     ctx.beginPath();
-    ctx.arc(pl.x, pl.y, 5.0, 0, Math.PI * 2);
+    ctx.arc(0, 0, 5.0, 0, Math.PI * 2);
     ctx.fillStyle = '#FFFFFF';
     ctx.fill();
+    ctx.restore();
 
     if (state.phase === 'aim' && state.drag.active && state.drag.valid) {
       const ix = pl.x + Math.cos(state.drag.angle) * (PLAYER_RADIUS + 4);
@@ -1247,39 +1457,50 @@
       ctx.fillStyle = '#DC2626';
       ctx.fill();
     }
-    ctx.restore();
 
     // Pointed bullet (no trail)
     if (state.bullet) {
       drawPointedBullet(state.bullet.x, state.bullet.y, state.bullet.dx, state.bullet.dy);
     }
 
+    // Floating status callouts
+    for (let i = 0; i < state.floatingTexts.length; i++) {
+      const ft = state.floatingTexts[i];
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, ft.alpha);
+      ctx.fillStyle = ft.color;
+      ctx.font = '600 12px "Inter", "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(ft.text, ft.x, ft.y);
+      ctx.restore();
+    }
+
     // Subtle drag-origin virtual anchor
     if (state.phase === 'aim' && state.drag.active) {
-      const sx = state.drag.startX;
-      const sy = state.drag.startY;
-      const cx = state.drag.currX;
-      const cy = state.drag.currY;
+      const sx0 = state.drag.startX;
+      const sy0 = state.drag.startY;
+      const cx0 = state.drag.currX;
+      const cy0 = state.drag.currY;
 
       ctx.save();
       ctx.beginPath();
-      ctx.arc(sx, sy, 18, 0, Math.PI * 2);
+      ctx.arc(sx0, sy0, 18, 0, Math.PI * 2);
       ctx.strokeStyle = 'rgba(24, 24, 27, 0.14)';
       ctx.lineWidth = 1.2;
       ctx.stroke();
 
       ctx.beginPath();
-      ctx.arc(sx, sy, 2.5, 0, Math.PI * 2);
+      ctx.arc(sx0, sy0, 2.5, 0, Math.PI * 2);
       ctx.fillStyle = 'rgba(24, 24, 27, 0.32)';
       ctx.fill();
 
       if (state.drag.valid) {
-        const dist = Math.min(44, Math.hypot(cx - sx, cy - sy));
-        const tx = sx + Math.cos(state.drag.angle) * dist;
-        const ty = sy + Math.sin(state.drag.angle) * dist;
+        const dist = Math.min(44, Math.hypot(cx0 - sx0, cy0 - sy0));
+        const tx = sx0 + Math.cos(state.drag.angle) * dist;
+        const ty = sy0 + Math.sin(state.drag.angle) * dist;
 
         ctx.beginPath();
-        ctx.moveTo(sx, sy);
+        ctx.moveTo(sx0, sy0);
         ctx.lineTo(tx, ty);
         ctx.strokeStyle = 'rgba(24, 24, 27, 0.22)';
         ctx.lineWidth = 1.5;
@@ -1290,6 +1511,17 @@
         ctx.fillStyle = '#DC2626';
         ctx.fill();
       }
+      ctx.restore();
+    }
+
+    // Subtle crimson board edge flash on self-hit
+    if (state.hitFlash > 0.01) {
+      ctx.save();
+      ctx.strokeStyle = `rgba(220, 38, 38, ${(state.hitFlash * 0.45).toFixed(3)})`;
+      ctx.lineWidth = 6;
+      ctx.strokeRect(3, 3, WORLD_W - 6, WORLD_H - 6);
+      ctx.fillStyle = `rgba(220, 38, 38, ${(state.hitFlash * 0.08).toFixed(3)})`;
+      ctx.fillRect(0, 0, WORLD_W, WORLD_H);
       ctx.restore();
     }
 
@@ -1305,13 +1537,48 @@
 
     if (state.phase === 'flying') {
       stepBullet(dt);
+    } else if (state.phase === 'recover') {
+      state.recoverTimer -= dt;
+      if (state.recoverTimer <= 0) {
+        if (state.pendingLose) {
+          const pl = state.pendingLose;
+          state.pendingLose = null;
+          showResult('lose', pl.title, pl.desc, pl.bounces);
+        } else {
+          state.phase = 'aim';
+          updateHUD();
+        }
+      }
     }
+
+    if (state.shakeTime > 0) state.shakeTime = Math.max(0, state.shakeTime - dt);
+    if (state.hitFlash > 0) state.hitFlash = Math.max(0, state.hitFlash - dt * 3.2);
+    if (state.playerRecoil > 0) state.playerRecoil = Math.max(0, state.playerRecoil - dt * 3.4);
 
     for (let i = state.ripples.length - 1; i >= 0; i--) {
       const rp = state.ripples[i];
-      rp.r += 72 * dt;
+      rp.r += (rp.speed || 72) * dt;
       rp.alpha -= 1.8 * dt;
       if (rp.alpha <= 0) state.ripples.splice(i, 1);
+    }
+
+    for (let i = state.particles.length - 1; i >= 0; i--) {
+      const p = state.particles[i];
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vx *= Math.pow(0.06, dt);
+      p.vy *= Math.pow(0.06, dt);
+      p.life -= dt;
+      p.alpha = p.life / p.maxLife;
+      if (p.life <= 0) state.particles.splice(i, 1);
+    }
+
+    for (let i = state.floatingTexts.length - 1; i >= 0; i--) {
+      const ft = state.floatingTexts[i];
+      ft.y -= 26 * dt;
+      ft.life -= dt;
+      ft.alpha = Math.min(1, (ft.life / ft.maxLife) * 1.4);
+      if (ft.life <= 0) state.floatingTexts.splice(i, 1);
     }
 
     render();
@@ -1391,7 +1658,8 @@
     if (state.lastResult === 'win') {
       loadLevel(state.levelIndex + 1);
     } else {
-      loadLevel(state.levelIndex);
+      // Defeat (0 bullets left) returns to Stage 01
+      loadLevel(0);
     }
   });
 
