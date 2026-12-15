@@ -103,80 +103,102 @@
     },
     {
       name: '07',
-      rigStrength: 0.85,
-      minKillBounces: 8,
-      player: { x: 64, y: 450 },
-      target: { x: 294, y: 450 },
+      rigStrength: 1.05,
+      maxDeg: 4.8,
+      minKillBounces: 9,
+      player: { x: 58, y: 458 },
+      target: { x: 300, y: 458 },
       walls: [
-        { x: 174, y: 292, w: 12, h: 214 },
-        { x: 14, y: 368, w: 102, h: 12 },
-        { x: 244, y: 368, w: 102, h: 12 },
-        { x: 96, y: 280, w: 90, h: 12 },
-        { x: 174, y: 204, w: 104, h: 12 },
-        { x: 96, y: 126, w: 12, h: 154 },
-        { x: 266, y: 126, w: 12, h: 166 },
-        { x: 174, y: 14, w: 12, h: 126 },
-        { x: 14, y: 196, w: 42, h: 12 },
-        { x: 304, y: 196, w: 42, h: 12 }
+        { x: 174, y: 276, w: 12, h: 230 },
+        { x: 14, y: 404, w: 102, h: 12 },
+        { x: 244, y: 404, w: 102, h: 12 },
+        { x: 104, y: 334, w: 70, h: 12 },
+        { x: 186, y: 334, w: 70, h: 12 },
+        { x: 58, y: 264, w: 12, h: 82 },
+        { x: 290, y: 264, w: 12, h: 82 },
+        { x: 58, y: 264, w: 80, h: 12 },
+        { x: 222, y: 264, w: 80, h: 12 },
+        { x: 126, y: 192, w: 108, h: 12 },
+        { x: 14, y: 188, w: 54, h: 12 },
+        { x: 292, y: 188, w: 54, h: 12 },
+        { x: 94, y: 106, w: 12, h: 98 },
+        { x: 254, y: 106, w: 12, h: 98 },
+        { x: 174, y: 14, w: 12, h: 122 }
       ]
     },
     {
       name: '08',
-      rigStrength: 0.90,
-      minKillBounces: 9,
-      player: { x: 292, y: 452 },
-      target: { x: 180, y: 74 },
+      rigStrength: 1.22,
+      maxDeg: 5.6,
+      minKillBounces: 10,
+      player: { x: 298, y: 460 },
+      target: { x: 180, y: 66 },
       walls: [
-        { x: 14, y: 386, w: 196, h: 12 },
-        { x: 198, y: 314, w: 12, h: 84 },
-        { x: 262, y: 314, w: 84, h: 12 },
-        { x: 82, y: 314, w: 66, h: 12 },
-        { x: 82, y: 228, w: 12, h: 86 },
-        { x: 82, y: 228, w: 196, h: 12 },
-        { x: 266, y: 146, w: 12, h: 94 },
-        { x: 14, y: 146, w: 126, h: 12 },
-        { x: 186, y: 146, w: 92, h: 12 },
-        { x: 112, y: 14, w: 12, h: 78 },
-        { x: 236, y: 14, w: 12, h: 78 }
+        { x: 14, y: 406, w: 222, h: 12 },
+        { x: 224, y: 338, w: 12, h: 80 },
+        { x: 282, y: 338, w: 64, h: 12 },
+        { x: 126, y: 338, w: 98, h: 12 },
+        { x: 64, y: 266, w: 12, h: 84 },
+        { x: 64, y: 266, w: 214, h: 12 },
+        { x: 266, y: 196, w: 12, h: 82 },
+        { x: 14, y: 196, w: 184, h: 12 },
+        { x: 186, y: 128, w: 12, h: 80 },
+        { x: 248, y: 128, w: 98, h: 12 },
+        { x: 74, y: 128, w: 112, h: 12 },
+        { x: 122, y: 14, w: 12, h: 68 },
+        { x: 226, y: 14, w: 12, h: 68 },
+        { x: 122, y: 446, w: 12, h: 60 }
       ]
     },
     {
       name: '09',
-      rigStrength: 0.95,
-      minKillBounces: 9,
-      player: { x: 66, y: 452 },
-      target: { x: 294, y: 74 },
+      rigStrength: 1.38,
+      maxDeg: 6.4,
+      minKillBounces: 10,
+      player: { x: 58, y: 460 },
+      target: { x: 300, y: 66 },
       walls: [
-        { x: 126, y: 388, w: 12, h: 118 },
-        { x: 126, y: 388, w: 154, h: 12 },
-        { x: 268, y: 298, w: 12, h: 102 },
-        { x: 14, y: 310, w: 66, h: 12 },
-        { x: 136, y: 298, w: 132, h: 12 },
-        { x: 74, y: 214, w: 12, h: 108 },
-        { x: 74, y: 214, w: 144, h: 12 },
-        { x: 274, y: 214, w: 72, h: 12 },
-        { x: 206, y: 128, w: 12, h: 98 },
-        { x: 14, y: 128, w: 134, h: 12 },
-        { x: 148, y: 14, w: 12, h: 72 }
+        { x: 112, y: 404, w: 12, h: 102 },
+        { x: 112, y: 404, w: 174, h: 12 },
+        { x: 274, y: 332, w: 12, h: 84 },
+        { x: 14, y: 344, w: 54, h: 12 },
+        { x: 132, y: 332, w: 142, h: 12 },
+        { x: 68, y: 262, w: 12, h: 94 },
+        { x: 68, y: 262, w: 156, h: 12 },
+        { x: 282, y: 262, w: 64, h: 12 },
+        { x: 212, y: 192, w: 12, h: 82 },
+        { x: 14, y: 192, w: 134, h: 12 },
+        { x: 136, y: 122, w: 12, h: 82 },
+        { x: 136, y: 122, w: 150, h: 12 },
+        { x: 68, y: 68, w: 12, h: 72 },
+        { x: 224, y: 14, w: 12, h: 66 },
+        { x: 192, y: 444, w: 12, h: 62 }
       ]
     },
     {
       name: '10',
-      rigStrength: 1.0,
-      minKillBounces: 10,
-      player: { x: 180, y: 456 },
-      target: { x: 180, y: 70 },
+      rigStrength: 1.55,
+      maxDeg: 7.4,
+      minKillBounces: 11,
+      player: { x: 180, y: 462 },
+      target: { x: 180, y: 62 },
       walls: [
-        { x: 68, y: 392, w: 224, h: 12 },
-        { x: 68, y: 318, w: 12, h: 86 },
-        { x: 280, y: 318, w: 12, h: 86 },
-        { x: 136, y: 318, w: 88, h: 12 },
-        { x: 14, y: 248, w: 122, h: 12 },
-        { x: 224, y: 248, w: 122, h: 12 },
-        { x: 174, y: 188, w: 12, h: 130 },
-        { x: 68, y: 128, w: 12, h: 80 },
-        { x: 280, y: 128, w: 12, h: 80 },
-        { x: 68, y: 128, w: 224, h: 12 }
+        { x: 62, y: 406, w: 236, h: 12 },
+        { x: 62, y: 338, w: 12, h: 80 },
+        { x: 286, y: 338, w: 12, h: 80 },
+        { x: 124, y: 338, w: 112, h: 12 },
+        { x: 14, y: 278, w: 110, h: 12 },
+        { x: 236, y: 278, w: 110, h: 12 },
+        { x: 174, y: 204, w: 12, h: 134 },
+        { x: 62, y: 204, w: 66, h: 12 },
+        { x: 232, y: 204, w: 66, h: 12 },
+        { x: 62, y: 134, w: 12, h: 82 },
+        { x: 286, y: 134, w: 12, h: 82 },
+        { x: 118, y: 134, w: 124, h: 12 },
+        { x: 14, y: 134, w: 48, h: 12 },
+        { x: 298, y: 134, w: 48, h: 12 },
+        { x: 112, y: 14, w: 12, h: 68 },
+        { x: 236, y: 14, w: 12, h: 68 }
       ]
     }
   ];
@@ -399,7 +421,7 @@
   function computeReflectedVelocity(
     hx, hy, vx, vy, nx, ny,
     walls, player, target,
-    bounceCount, teasedTarget, minKillBounces, rigStrength,
+    bounceCount, teasedTarget, minKillBounces, rigStrength, maxDegOverride,
     playerField, targetField
   ) {
     const dot = vx * nx + vy * ny;
@@ -412,9 +434,12 @@
       return { vx: Math.cos(baseAngle), vy: Math.sin(baseAngle) };
     }
 
-    // Smoothly ramp tiny angular budget with bounce depth & stage difficulty (max ~3.3 deg)
+    // Smoothly ramp angular budget with bounce depth & stage difficulty
     const bounceRamp = Math.min(1.0, 0.35 + bounceCount * 0.11);
-    const maxNudgeDeg = (1.35 + Math.min(1.95, bounceCount * 0.13)) * rigStrength * bounceRamp;
+    const capDeg = maxDegOverride || 3.3;
+    const baseMinDeg = maxDegOverride ? Math.min(2.6, capDeg * 0.42) : 1.35;
+    const growthDeg = Math.min(capDeg - baseMinDeg, bounceCount * (maxDegOverride ? 0.28 : 0.13));
+    const maxNudgeDeg = (baseMinDeg + growthDeg) * Math.min(1.0, rigStrength) * bounceRamp;
     const maxNudge = (maxNudgeDeg * Math.PI) / 180;
 
     if (maxNudge < 0.002) {
@@ -454,7 +479,7 @@
     }
 
     // Deeper 5-bounce lookahead lets tiny 1.5-3.3 deg nudges compound invisibly
-    const lookaheadDepth = 5;
+    const lookaheadDepth = maxDegOverride ? 6 : 5;
     let bestAngle = baseAngle;
     let bestScore = -Infinity;
 
@@ -1098,6 +1123,7 @@
           b.teasedTarget,
           b.minKillBounces,
           state.level.rigStrength,
+          state.level.maxDeg || 0,
           state.playerField,
           state.targetField
         );
@@ -1645,7 +1671,7 @@
   });
 
   btnRestart.addEventListener('click', () => {
-    loadLevel(state.levelIndex);
+    loadLevel(0);
   });
 
   btnSound.addEventListener('click', () => {
